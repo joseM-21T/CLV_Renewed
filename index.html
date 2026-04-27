@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLV Renewed — Tecnología CAD/CAM Accesible</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #132040;
+    --teal: #0d9488;
+    --teal-light: #14b8a6;
+    --gold: #d4a843;
+    --gold-light: #f0c060;
+    --cream: #f9f5ef;
+    --text-dark: #1a1a2e;
+    --text-mid: #4a5568;
+    --white: #ffffff;
+    --red: #dc2626;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--navy);
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 70% 50%, rgba(13,148,136,.18) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 60% at 10% 80%, rgba(212,168,67,.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-left {
+    padding: 80px 60px 80px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+  }
+  .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 60px;
+  }
+  .logo-box {
+    width: 48px; height: 48px;
+    background: linear-gradient(135deg, var(--teal), var(--teal-light));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900; font-size: 20px;
+    color: white;
+  }
+  .logo-text { color: white; font-size: 13px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; line-height: 1.3; }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(13,148,136,.2); border: 1px solid rgba(13,148,136,.4);
+    color: var(--teal-light); padding: 6px 14px; border-radius: 100px;
+    font-size: 12px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase;
+    margin-bottom: 24px; width: fit-content;
+  }
+  .badge-dot { width: 6px; height: 6px; background: var(--teal-light); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 5vw, 68px);
+    font-weight: 900;
+    color: white;
+    line-height: 1.05;
+    margin-bottom: 20px;
+  }
+  h1 span { color: var(--teal-light); }
+  h1 em { color: var(--gold); font-style: normal; }
+
+  .hero-sub {
+    color: rgba(255,255,255,.65);
+    font-size: 17px;
+    line-height: 1.7;
+    max-width: 440px;
+    margin-bottom: 40px;
+  }
+
+  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--teal), var(--teal-light));
+    color: white; padding: 15px 30px; border-radius: 8px;
+    font-weight: 600; font-size: 15px; text-decoration: none;
+    border: none; cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 8px 24px rgba(13,148,136,.35);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(13,148,136,.5); }
+  .btn-ghost {
+    background: transparent; color: white;
+    padding: 15px 30px; border-radius: 8px;
+    font-weight: 500; font-size: 15px; text-decoration: none;
+    border: 1px solid rgba(255,255,255,.25); cursor: pointer;
+    transition: border-color .2s, background .2s;
+  }
+  .btn-ghost:hover { border-color: white; background: rgba(255,255,255,.08); }
+
+  .hero-right {
+    display: flex; align-items: center; justify-content: center;
+    padding: 60px; position: relative; z-index: 2;
+  }
+
+  /* Equipos card stack en hero */
+  .equipo-preview {
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 20px;
+    padding: 36px;
+    width: 100%; max-width: 420px;
+    backdrop-filter: blur(10px);
+  }
+  .equipo-preview h3 {
+    font-family: 'Playfair Display', serif;
+    color: white; font-size: 22px; margin-bottom: 6px;
+  }
+  .equipo-preview p { color: rgba(255,255,255,.5); font-size: 13px; margin-bottom: 28px; }
+  .spec-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .spec-list li {
+    display: flex; align-items: center; gap: 12px;
+    color: rgba(255,255,255,.8); font-size: 14px;
+  }
+  .spec-list li::before {
+    content: '✓'; color: var(--teal-light);
+    font-weight: 700; font-size: 13px;
+    width: 22px; height: 22px;
+    background: rgba(13,148,136,.2); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .renewed-seal {
+    margin-top: 28px; padding: 14px 18px;
+    background: linear-gradient(135deg, rgba(212,168,67,.15), rgba(212,168,67,.05));
+    border: 1px solid rgba(212,168,67,.3); border-radius: 10px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .seal-icon { font-size: 28px; }
+  .seal-text { font-size: 12px; color: var(--gold-light); line-height: 1.5; }
+  .seal-text strong { display: block; font-size: 13px; font-weight: 600; }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--navy-mid);
+    padding: 30px 80px;
+    display: flex; gap: 0; justify-content: center;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+  }
+  .stat {
+    flex: 1; text-align: center;
+    padding: 0 40px;
+    border-right: 1px solid rgba(255,255,255,.1);
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; font-weight: 900;
+    color: var(--teal-light);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label { color: rgba(255,255,255,.45); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+
+  /* SECCIONES */
+  section { padding: 100px 80px; }
+
+  .section-label {
+    font-size: 11px; font-weight: 600; letter-spacing: .15em;
+    text-transform: uppercase; color: var(--teal); margin-bottom: 14px;
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 50px);
+    font-weight: 900; line-height: 1.1;
+    margin-bottom: 20px;
+  }
+
+  /* PROCESO DE VALIDACIÓN */
+  .proceso { background: white; }
+  .proceso-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 2px; margin-top: 60px;
+    border: 1px solid #e2e8f0; border-radius: 16px; overflow: hidden;
+  }
+  .paso {
+    padding: 36px 28px;
+    background: white;
+    position: relative;
+    transition: background .2s;
+  }
+  .paso:hover { background: #f0fdfc; }
+  .paso-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px; font-weight: 900;
+    color: #e2e8f0; line-height: 1;
+    margin-bottom: 16px;
+  }
+  .paso h4 { font-size: 16px; font-weight: 600; margin-bottom: 10px; color: var(--navy); }
+  .paso p { font-size: 13px; line-height: 1.7; color: var(--text-mid); }
+  .paso-badge {
+    display: inline-block; margin-top: 16px;
+    padding: 4px 10px; border-radius: 100px;
+    font-size: 11px; font-weight: 600;
+  }
+  .badge-a { background: #dcfce7; color: #16a34a; }
+  .badge-b { background: #fef3c7; color: #d97706; }
+  .badge-c { background: #fee2e2; color: #dc2626; }
+  .badge-cert { background: #dbeafe; color: #2563eb; }
+
+  /* CATÁLOGO DE EQUIPOS */
+  .catalogo { background: var(--cream); padding-bottom: 0; }
+  .cat-filters {
+    display: flex; gap: 10px; flex-wrap: wrap; margin: 40px 0 32px;
+  }
+  .cat-filter {
+    padding: 8px 18px; border-radius: 100px; font-size: 13px; font-weight: 500;
+    border: 1px solid #d1d5db; background: white; color: var(--text-mid);
+    cursor: pointer; transition: all .15s;
+  }
+  .cat-filter.active, .cat-filter:hover {
+    background: var(--navy); border-color: var(--navy); color: white;
+  }
+  .equipos-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .equipo-card {
+    background: white; border-radius: 16px;
+    border: 2px solid #e9ecef;
+    overflow: hidden; cursor: pointer;
+    transition: all .2s; position: relative;
+  }
+  .equipo-card:hover { border-color: var(--teal); transform: translateY(-3px); box-shadow: 0 16px 40px rgba(0,0,0,.1); }
+  .equipo-card.selected { border-color: var(--teal-light); box-shadow: 0 0 0 3px rgba(20,184,166,.2); }
+  .equipo-card.hidden { display: none; }
+
+  .equipo-img {
+    height: 160px; background: var(--navy);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 56px; position: relative;
+    overflow: hidden;
+  }
+  .equipo-img::after {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, rgba(13,148,136,.15) 0%, transparent 70%);
+  }
+  .clase-ribbon {
+    position: absolute; top: 12px; left: 12px;
+    padding: 3px 10px; border-radius: 100px; font-size: 11px; font-weight: 700;
+    letter-spacing: .06em; z-index: 1;
+  }
+  .clase-a { background: #dcfce7; color: #15803d; }
+  .clase-b { background: #fef3c7; color: #b45309; }
+
+  .selected-check {
+    position: absolute; top: 12px; right: 12px; z-index: 2;
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--teal-light); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+    opacity: 0; transform: scale(.5);
+    transition: all .2s;
+  }
+  .equipo-card.selected .selected-check { opacity: 1; transform: scale(1); }
+
+  .equipo-body { padding: 20px 22px 22px; }
+  .equipo-marca { font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--teal); margin-bottom: 4px; }
+  .equipo-nombre { font-size: 17px; font-weight: 700; color: var(--navy); margin-bottom: 6px; line-height: 1.2; }
+  .equipo-desc { font-size: 13px; color: var(--text-mid); line-height: 1.6; margin-bottom: 16px; }
+  .equipo-precio-row { display: flex; align-items: flex-end; justify-content: space-between; }
+  .precio-nuevo { font-size: 11px; color: #9ca3af; text-decoration: line-through; }
+  .precio-renewed {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px; font-weight: 700; color: var(--navy);
+  }
+  .precio-ahorro {
+    font-size: 11px; font-weight: 600;
+    background: #dcfce7; color: #15803d;
+    padding: 3px 8px; border-radius: 100px;
+  }
+  .equipo-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+  .equipo-tag {
+    font-size: 11px; padding: 3px 8px; border-radius: 100px;
+    background: #f1f5f9; color: #475569;
+  }
+  .calc-cta-bar {
+    background: var(--navy); margin-top: 40px;
+    padding: 24px 80px; align-items: center; justify-content: space-between;
+  }
+  .cta-bar-left { color: rgba(255,255,255,.7); font-size: 14px; }
+  .cta-bar-left strong { color: white; font-size: 17px; display: block; margin-bottom: 2px; }
+  .cta-bar-right { display: flex; gap: 12px; align-items: center; }
+
+  /* CALCULADORA */
+  .calculadora-section { background: var(--navy); }
+  .calculadora-section h2 { color: white; }
+  .calculadora-section .section-label { color: var(--teal-light); }
+  .calc-sub { color: rgba(255,255,255,.55); font-size: 16px; max-width: 560px; margin-bottom: 50px; line-height: 1.7; }
+
+  .calc-wrapper {
+    display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px;
+    align-items: start;
+  }
+  .calc-input-panel {
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+    border-radius: 20px; padding: 40px;
+  }
+  .calc-input-panel label {
+    display: block; color: rgba(255,255,255,.6);
+    font-size: 12px; font-weight: 500;
+    letter-spacing: .08em; text-transform: uppercase; margin-bottom: 10px;
+  }
+  .price-input-wrap {
+    position: relative; margin-bottom: 32px;
+  }
+  .price-prefix {
+    position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+    color: var(--teal-light); font-size: 20px; font-weight: 600;
+    pointer-events: none;
+  }
+  .price-input {
+    width: 100%; padding: 18px 18px 18px 42px;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2);
+    border-radius: 10px; color: white; font-size: 28px; font-weight: 700;
+    font-family: 'Playfair Display', serif;
+    outline: none; transition: border-color .2s;
+  }
+  .price-input:focus { border-color: var(--teal-light); }
+  .price-input::placeholder { color: rgba(255,255,255,.2); }
+
+  .enganche-section { margin-bottom: 28px; }
+  .enganche-label {
+    display: flex; justify-content: space-between; align-items: center;
+    color: rgba(255,255,255,.6); font-size: 12px; font-weight: 500;
+    letter-spacing: .08em; text-transform: uppercase; margin-bottom: 10px;
+  }
+  .enganche-val { color: var(--gold-light); font-size: 14px; font-weight: 600; }
+  .enganche-slider {
+    width: 100%; height: 6px;
+    -webkit-appearance: none;
+    background: rgba(255,255,255,.15); border-radius: 3px; outline: none;
+    cursor: pointer;
+  }
+  .enganche-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px; height: 20px;
+    background: var(--teal-light); border-radius: 50%;
+    border: 2px solid white; cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,.3);
+  }
+  .enganche-ticks {
+    display: flex; justify-content: space-between;
+    margin-top: 6px;
+  }
+  .enganche-ticks span { font-size: 11px; color: rgba(255,255,255,.3); }
+
+  .seg-title { color: rgba(255,255,255,.6); font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 14px; }
+  .seg-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
+  .seg-btn {
+    padding: 10px 18px; border-radius: 8px; font-size: 13px; font-weight: 500;
+    border: 1px solid rgba(255,255,255,.2); background: transparent; color: rgba(255,255,255,.6);
+    cursor: pointer; transition: all .15s;
+  }
+  .seg-btn.active, .seg-btn:hover {
+    background: rgba(13,148,136,.25); border-color: var(--teal-light); color: white;
+  }
+
+  .tasa-info {
+    background: rgba(212,168,67,.1); border: 1px solid rgba(212,168,67,.25);
+    border-radius: 10px; padding: 14px 16px;
+    display: flex; align-items: center; gap: 10px;
+    color: var(--gold-light); font-size: 13px; line-height: 1.5;
+  }
+
+  /* Tabla de resultados */
+  .calc-results { display: flex; flex-direction: column; gap: 16px; }
+  .plazo-card {
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+    border-radius: 16px; padding: 28px 28px 24px;
+    transition: all .2s; cursor: pointer;
+  }
+  .plazo-card:hover, .plazo-card.featured {
+    background: rgba(13,148,136,.15); border-color: rgba(13,148,136,.5);
+    transform: translateX(4px);
+  }
+  .plazo-card.featured {
+    border-color: var(--teal-light);
+    box-shadow: 0 0 0 1px var(--teal-light);
+  }
+  .plazo-header {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;
+  }
+  .plazo-titulo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700; color: white;
+  }
+  .plazo-tag {
+    font-size: 11px; font-weight: 600; letter-spacing: .06em;
+    padding: 4px 10px; border-radius: 100px;
+  }
+  .tag-popular { background: rgba(13,148,136,.3); color: var(--teal-light); }
+  .tag-menor { background: rgba(212,168,67,.2); color: var(--gold-light); }
+  .tag-largo { background: rgba(255,255,255,.1); color: rgba(255,255,255,.5); }
+
+  .plazo-row {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .plazo-dato { text-align: center; }
+  .plazo-dato-label { font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.4); margin-bottom: 4px; }
+  .plazo-dato-val { font-size: 22px; font-weight: 700; color: white; font-family: 'Playfair Display', serif; }
+  .plazo-dato-sub { font-size: 11px; color: rgba(255,255,255,.4); margin-top: 2px; }
+
+  .plazo-divider { border: none; border-top: 1px solid rgba(255,255,255,.08); margin: 16px 0; }
+  .ahorro-line {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px;
+  }
+  .ahorro-label { color: rgba(255,255,255,.4); }
+  .ahorro-val { color: var(--gold-light); font-weight: 600; }
+
+  .summary-box {
+    background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
+    border-radius: 12px; padding: 20px 24px; margin-top: 4px;
+  }
+  .summary-row {
+    display: flex; justify-content: space-between;
+    font-size: 13px; padding: 6px 0;
+    border-bottom: 1px solid rgba(255,255,255,.05);
+  }
+  .summary-row:last-child { border-bottom: none; }
+  .summary-row span:first-child { color: rgba(255,255,255,.45); }
+  .summary-row span:last-child { color: white; font-weight: 500; }
+
+  /* PROPUESTA DE VALOR */
+  .propuesta { background: var(--cream); }
+  .propuesta-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 60px;
+  }
+  .prop-card {
+    background: white; border-radius: 16px; padding: 36px;
+    border: 1px solid #e9ecef;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .prop-card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(0,0,0,.08); }
+  .prop-icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; margin-bottom: 20px;
+  }
+  .icon-teal { background: #f0fdfa; }
+  .icon-gold { background: #fffbeb; }
+  .icon-navy { background: #eff6ff; }
+  .prop-card h4 { font-size: 17px; font-weight: 700; margin-bottom: 10px; color: var(--navy); }
+  .prop-card p { font-size: 14px; color: var(--text-mid); line-height: 1.7; }
+  .prop-card ul { list-style: none; margin-top: 14px; display: flex; flex-direction: column; gap: 7px; }
+  .prop-card ul li { font-size: 13px; color: var(--text-mid); display: flex; align-items: flex-start; gap: 8px; }
+  .prop-card ul li::before { content: '—'; color: var(--teal); font-weight: 700; flex-shrink: 0; }
+
+  /* CTA FINAL */
+  .cta-final {
+    background: linear-gradient(135deg, var(--navy) 0%, #0d2040 50%, #0a2030 100%);
+    text-align: center; padding: 120px 80px;
+    position: relative; overflow: hidden;
+  }
+  .cta-final::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 70% at 50% 50%, rgba(13,148,136,.12) 0%, transparent 70%);
+  }
+  .cta-final > * { position: relative; z-index: 1; }
+  .cta-final h2 { color: white; max-width: 700px; margin: 0 auto 20px; }
+  .cta-final p { color: rgba(255,255,255,.55); font-size: 17px; max-width: 500px; margin: 0 auto 40px; line-height: 1.7; }
+  .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-whatsapp {
+    background: #25d366; color: white;
+    padding: 15px 30px; border-radius: 8px;
+    font-weight: 600; font-size: 15px; text-decoration: none;
+    display: flex; align-items: center; gap: 8px;
+    transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 8px 24px rgba(37,211,102,.3);
+  }
+  .btn-whatsapp:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(37,211,102,.45); }
+
+  /* FOOTER */
+  footer {
+    background: #050d1a; padding: 40px 80px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid rgba(255,255,255,.06);
+  }
+  footer p { color: rgba(255,255,255,.3); font-size: 13px; }
+  .footer-logos { display: flex; gap: 20px; align-items: center; }
+  .footer-badge {
+    padding: 6px 14px; border-radius: 6px;
+    font-size: 11px; font-weight: 600; letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .fb-cofepris { background: rgba(37,99,235,.2); color: #93c5fd; border: 1px solid rgba(37,99,235,.3); }
+  .fb-nom { background: rgba(16,185,129,.15); color: #6ee7b7; border: 1px solid rgba(16,185,129,.25); }
+
+  /* Responsive básico */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .calc-wrapper { grid-template-columns: 1fr; }
+    .proceso-grid { grid-template-columns: 1fr 1fr; }
+    .propuesta-grid { grid-template-columns: 1fr; }
+    section, .stats-bar, footer { padding-left: 24px; padding-right: 24px; }
+    .hero-left { padding: 60px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero" style="padding:0;">
+  <div class="hero-left">
+    <div class="logo-area">
+      <div class="logo-box">CLV</div>
+      <div class="logo-text">Centro Logístico Vital<br><span style="color:rgba(255,255,255,.4);">División Renewed</span></div>
+    </div>
+    <div class="badge">
+      <div class="badge-dot"></div>
+      Equipo Reacondicionado Certificado
+    </div>
+    <h1>Tecnología <span>CAD/CAM</span><br>sin <em>descapitalizarte</em></h1>
+    <p class="hero-sub">Equipos dentales de alta gama, reacondicionados con garantía formal por escrito y financiamiento desde 5 hasta 10 años. Accede a lo que necesitas hoy.</p>
+    <div class="hero-ctas">
+      <a href="#calculadora" class="btn-primary">Calcular mi financiamiento →</a>
+      <a href="#proceso" class="btn-ghost">Ver proceso de validación</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="equipo-preview">
+      <h3>Equipo CLV Renewed</h3>
+      <p>Clasificación A/B · Garantía escrita incluida</p>
+      <ul class="spec-list">
+        <li>Inspección técnica completa por expertos CLV</li>
+        <li>Desmontaje, limpieza y sustitución de piezas</li>
+        <li>Calibración profesional certificada</li>
+        <li>Registro COFEPRIS y cumplimiento NOM-087-SEMARNAT</li>
+        <li>Historial documentado del equipo</li>
+        <li>Capacitación incluida vía Academia DATA</li>
+        <li>Soporte técnico post-venta directo CLV</li>
+      </ul>
+      <div class="renewed-seal">
+        <div class="seal-icon">🔏</div>
+        <div class="seal-text">
+          <strong>Sello CLV Renewed</strong>
+          Garantía formal por escrito con exclusiones claras. No intermediarios en soporte técnico.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat">
+    <div class="stat-num">40-60%</div>
+    <div class="stat-label">Ahorro vs. equipo nuevo</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">&gt;20%</div>
+    <div class="stat-label">Margen CLV Renewed</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Validado por población muestra</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">3</div>
+    <div class="stat-label">Rutas de comercialización</div>
+  </div>
+</div>
+
+<!-- PROCESO DE VALIDACIÓN -->
+<section class="proceso" id="proceso">
+  <div class="section-label">Proceso de certificación</div>
+  <h2>Cómo validamos<br>cada equipo</h2>
+  <p style="color:var(--text-mid);max-width:560px;line-height:1.7;font-size:15px;">Todo equipo CLV Renewed pasa por un ciclo de vida documentado antes de llegar a tu clínica. Transparencia total, sin sorpresas.</p>
+
+  <div class="proceso-grid">
+    <div class="paso">
+      <div class="paso-num">01</div>
+      <h4>Recepción y Evaluación Técnica</h4>
+      <p>Cada equipo recibido es inspeccionado por técnicos certificados CLV. Se asigna clasificación formal según estado y potencial de reacondicionamiento.</p>
+      <span class="paso-badge badge-a">Clase A · Óptimo</span>
+      <span class="paso-badge badge-b" style="margin-left:6px;">Clase B · Funcional</span>
+      <span class="paso-badge badge-c" style="margin-left:6px;">Clase C · Partes</span>
+    </div>
+    <div class="paso">
+      <div class="paso-num">02</div>
+      <h4>Reacondicionamiento Certificado</h4>
+      <p>Desmontaje completo, limpieza profunda, sustitución de piezas críticas, y calibración de precisión. Solo técnicos con 50% dedicación al programa participan.</p>
+      <span class="paso-badge badge-cert">Taller Puebla CLV</span>
+    </div>
+    <div class="paso">
+      <div class="paso-num">03</div>
+      <h4>Documentación y Cumplimiento</h4>
+      <p>Emisión del sello CLV Renewed, registro ante COFEPRIS, cumplimiento NOM-087-SEMARNAT, RPBI, y registro en CRM con historial completo del equipo.</p>
+      <span class="paso-badge badge-cert">COFEPRIS · NOM-087</span>
+    </div>
+    <div class="paso">
+      <div class="paso-num">04</div>
+      <h4>Garantía y Soporte Post-Venta</h4>
+      <p>Garantía escrita con exclusiones claras entregada antes de la compra. Seguimiento post-venta directo CLV. Programa de upgrade disponible en cualquier momento.</p>
+      <span class="paso-badge badge-a">Garantía Formal Escrita</span>
+    </div>
+  </div>
+</section>
+
+<!-- CATÁLOGO DE EQUIPOS -->
+<section class="catalogo" id="catalogo">
+  <div class="section-label">Inventario CLV Renewed</div>
+  <h2>Selecciona tu equipo</h2>
+  <p style="color:var(--text-mid);font-size:15px;max-width:560px;line-height:1.7;">Elige un modelo y el precio se cargará automáticamente en la calculadora. Todos los precios son orientativos — el asesor CLV confirma disponibilidad y cotización final.</p>
+
+  <div class="cat-filters">
+    <button class="cat-filter active" onclick="filtrarCat(this,'todos')">Todos</button>
+    <button class="cat-filter" onclick="filtrarCat(this,'fresado')">Fresado CAD/CAM</button>
+    <button class="cat-filter" onclick="filtrarCat(this,'scanner')">Escáneres</button>
+    <button class="cat-filter" onclick="filtrarCat(this,'horno')">Hornos / Sinterizado</button>
+    <button class="cat-filter" onclick="filtrarCat(this,'impresion')">Impresión 3D · Low Cost</button>
+  </div>
+
+  <div class="equipos-grid" id="equiposGrid"></div>
+
+  <div class="calc-cta-bar" id="calcCtaBar" style="display:none;">
+    <div class="cta-bar-left">
+      <strong id="ctaEquipoNombre">—</strong>
+      seleccionado · precio cargado en calculadora
+    </div>
+    <div class="cta-bar-right">
+      <a href="#calculadora" class="btn-primary" style="padding:12px 24px;font-size:14px;">Ver financiamiento →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULADORA -->
+<section class="calculadora-section" id="calculadora">
+  <div class="section-label">Financiamiento flexible</div>
+  <h2 style="color:white;">Calcula tu<br>inversión mensual</h2>
+  <p class="calc-sub">Financia a través de NAFIN con condiciones preferenciales para clínicas y universidades. Ingresa el precio del equipo y elige tu plazo.</p>
+
+  <div class="calc-wrapper">
+    <div class="calc-input-panel">
+      <label>Precio del equipo (MXN)</label>
+      <div class="price-input-wrap">
+        <span class="price-prefix">$</span>
+        <input type="number" class="price-input" id="precioEquipo" placeholder="150,000" value="150000" oninput="calcular()">
+      </div>
+
+      <div class="enganche-section">
+        <div class="enganche-label">
+          <span>Enganche inicial</span>
+          <span class="enganche-val" id="enganchePct">20%</span>
+        </div>
+        <input type="range" class="enganche-slider" id="engancheSlider" min="10" max="50" step="5" value="20" oninput="updateEnganche()">
+        <div class="enganche-ticks">
+          <span>10%</span><span>20%</span><span>30%</span><span>40%</span><span>50%</span>
+        </div>
+      </div>
+
+      <div class="seg-title">Segmento de cliente</div>
+      <div class="seg-btns">
+        <button class="seg-btn active" onclick="setSegmento(this, 12)">Clínica Privada</button>
+        <button class="seg-btn" onclick="setSegmento(this, 10)">Universidad / IMSS</button>
+        <button class="seg-btn" onclick="setSegmento(this, 14)">Recién Egresado</button>
+      </div>
+
+      <div class="tasa-info">
+        ℹ️ Tasa referencial NAFIN <strong id="tasaDisplay">12%</strong> anual. Financiamiento preferencial para sector salud. Sujeto a aprobación crediticia.
+      </div>
+
+      <div class="summary-box" style="margin-top:24px;">
+        <div class="summary-row">
+          <span>Precio equipo</span>
+          <span id="s_precio">$150,000</span>
+        </div>
+        <div class="summary-row">
+          <span>Enganche</span>
+          <span id="s_enganche">$30,000</span>
+        </div>
+        <div class="summary-row">
+          <span>Monto a financiar</span>
+          <span id="s_financiar" style="color:var(--teal-light);font-weight:700;">$120,000</span>
+        </div>
+        <div class="summary-row">
+          <span>Tasa anual</span>
+          <span id="s_tasa">12%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="calc-results" id="calcResults">
+      <!-- generado por JS -->
+    </div>
+  </div>
+</section>
+
+<!-- PROPUESTA DE VALOR -->
+<section class="propuesta">
+  <div class="section-label">Por qué CLV Renewed</div>
+  <h2>Tres razones para<br>elegir reacondicionado</h2>
+  <div class="propuesta-grid">
+    <div class="prop-card">
+      <div class="prop-icon icon-teal">💰</div>
+      <h4>Ahorro real, no compromiso</h4>
+      <p>Un equipo CLV Renewed cuesta 40–60% menos que nuevo, con la misma funcionalidad clínica y respaldo técnico.</p>
+      <ul>
+        <li>Precio validado vs. equipo nuevo equivalente</li>
+        <li>Margen de negociación documentado</li>
+        <li>Bono en consumibles incluido en la propuesta</li>
+      </ul>
+    </div>
+    <div class="prop-card">
+      <div class="prop-icon icon-gold">🎓</div>
+      <h4>Capacitación incluida</h4>
+      <p>Academia DATA capacita a tu equipo en el uso del equipo reacondicionado. Sin costo adicional, sin terceros.</p>
+      <ul>
+        <li>Capacitación presencial en instalaciones</li>
+        <li>Soporte técnico directo CLV (no externalizado)</li>
+        <li>Acceso a material de seguimiento post-venta</li>
+      </ul>
+    </div>
+    <div class="prop-card">
+      <div class="prop-icon icon-navy">🔄</div>
+      <h4>Programa de Upgrade</h4>
+      <p>Cuando quieras crecer, CLV lo facilita. Tu equipo actual se convierte en parte de pago del siguiente.</p>
+      <ul>
+        <li>Trade-in: descuento en nuevo equipo a cambio del tuyo</li>
+        <li>Anuncio en redes y CRM del sector dental</li>
+        <li>Sin dejar equipo ocioso en bodega</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <div class="section-label" style="color:var(--teal-light);margin-bottom:20px;">¿Listo para dar el paso?</div>
+  <h2>Agenda una demo.<br>Trae tu equipo. Hagamos el trade-in.</h2>
+  <p>Un asesor CLV visita tus instalaciones, evalúa tu equipo actual y presenta cotización con garantía escrita y plazos de financiamiento.</p>
+  <div class="cta-btns">
+    <a href="https://wa.me/522221234567" class="btn-whatsapp">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      Hablar con un Asesor
+    </a>
+    <a href="#calculadora" class="btn-primary">Recalcular financiamiento</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Centro Logístico Vital · División CLV Renewed · Puebla, México</p>
+  <div class="footer-logos">
+    <span class="footer-badge fb-cofepris">COFEPRIS</span>
+    <span class="footer-badge fb-nom">NOM-087-SEMARNAT</span>
+  </div>
+</footer>
+
+<script>
+  let tasaAnual = 12;
+
+  // ─── CATÁLOGO DE EQUIPOS ────────────────────────────────────────────
+  const equipos = [
+    // ── AMANN GIRRBACH ──
+    {
+      id: 'motion2',
+      marca: 'Amann Girrbach',
+      nombre: 'Ceramill Motion 2',
+      desc: 'Fresadora CAD/CAM 5 ejes húmedo/seco para cerámica, zirconio y metal. El estándar de laboratorio CLV.',
+      emoji: '⚙️',
+      categoria: 'fresado',
+      clase: 'A',
+      precioNuevo: 520000,
+      precioRenewed: 220000,
+      tags: ['5 ejes', 'Húmedo/seco', 'Zirconio', 'Metal'],
+    },
+    {
+      id: 'matron',
+      marca: 'Amann Girrbach',
+      nombre: 'Ceramill Matron',
+      desc: 'Fresado en seco de zirconio de alto rendimiento. Para laboratorios con volumen elevado y exigencia máxima.',
+      emoji: '🦾',
+      categoria: 'fresado',
+      clase: 'A',
+      precioNuevo: 680000,
+      precioRenewed: 290000,
+      tags: ['Fresado seco', 'Zirconio HT', 'Alto volumen'],
+    },
+    {
+      id: 'therm2',
+      marca: 'Amann Girrbach',
+      nombre: 'Ceramill Therm 2',
+      desc: 'Horno de sinterización rápida para zirconio. Ciclos cortos, alta traslucidez y resultados predecibles.',
+      emoji: '♨️',
+      categoria: 'horno',
+      clase: 'A',
+      precioNuevo: 210000,
+      precioRenewed: 88000,
+      tags: ['Sinterización', 'Zirconio HT', 'Ciclo rápido'],
+    },
+    {
+      id: 'map400',
+      marca: 'Amann Girrbach',
+      nombre: 'Ceramill MAP400',
+      desc: 'Escáner de laboratorio de alta precisión para modelos, impresiones y articuladores. Flujo digital completo.',
+      emoji: '📐',
+      categoria: 'scanner',
+      clase: 'A',
+      precioNuevo: 280000,
+      precioRenewed: 118000,
+      tags: ['Lab', 'Modelos', 'Articulador', 'Alta precisión'],
+    },
+    // ── DEKEMA ──
+    {
+      id: 'austromat654',
+      marca: 'Dekema',
+      nombre: 'Austromat 654i',
+      desc: 'Horno de cerámica de alta gama con interfaz táctil y sistema de vacío preciso. Referencia en laboratorios de excelencia.',
+      emoji: '🔥',
+      categoria: 'horno',
+      clase: 'A',
+      precioNuevo: 195000,
+      precioRenewed: 82000,
+      tags: ['Cerámica', 'Vacío', 'Táctil', 'Press'],
+    },
+    {
+      id: 'austromat624',
+      marca: 'Dekema',
+      nombre: 'Austromat 624i',
+      desc: 'Versión compacta de la línea i. Ideal para clínicas y laboratorios medianos con presupuesto ajustado.',
+      emoji: '🌡️',
+      categoria: 'horno',
+      clase: 'B',
+      precioNuevo: 145000,
+      precioRenewed: 60000,
+      tags: ['Compacto', 'Cerámica', 'Clínica'],
+    },
+    // ── MEDIT ──
+    {
+      id: 'mediti700',
+      marca: 'Medit',
+      nombre: 'i700',
+      desc: 'Escáner intraoral de alta velocidad con captura en color. Excelente relación precio-prestaciones del mercado.',
+      emoji: '📡',
+      categoria: 'scanner',
+      clase: 'A',
+      precioNuevo: 210000,
+      precioRenewed: 88000,
+      tags: ['Intraoral', 'Color', 'Alta velocidad', 'Open system'],
+    },
+    {
+      id: 'mediti500',
+      marca: 'Medit',
+      nombre: 'i500',
+      desc: 'El escáner intraoral que democratizó el flujo digital dental. Robusto, open-system y ampliamente soportado.',
+      emoji: '🔬',
+      categoria: 'scanner',
+      clase: 'B',
+      precioNuevo: 155000,
+      precioRenewed: 62000,
+      tags: ['Intraoral', 'Open system', 'Probado'],
+    },
+    {
+      id: 'meditT710',
+      marca: 'Medit',
+      nombre: 'T710',
+      desc: 'Escáner de laboratorio de sobremesa con precisión micrométrica. Para digitalización de modelos y muñones.',
+      emoji: '🏛️',
+      categoria: 'scanner',
+      clase: 'A',
+      precioNuevo: 175000,
+      precioRenewed: 72000,
+      tags: ['Lab', 'Modelos', 'Micrométrico'],
+    },
+    // ── PHROZEN (low cost) ──
+    {
+      id: 'sonic14k',
+      marca: 'Phrozen',
+      nombre: 'Sonic Mini 8K',
+      desc: 'Impresora 3D dental de resina MSLA 8K. Resolución excepcional para modelos de estudio y guías quirúrgicas a bajo costo.',
+      emoji: '🖨️',
+      categoria: 'impresion',
+      clase: 'B',
+      precioNuevo: 38000,
+      precioRenewed: 16000,
+      tags: ['8K', 'Low cost', 'Modelos', 'Guías'],
+      lowcost: true,
+    },
+    {
+      id: 'phrozenmega',
+      marca: 'Phrozen',
+      nombre: 'Sonic Mega 8K',
+      desc: 'Gran formato dental con plataforma de impresión amplia para lotes de modelos. El mejor costo por pieza del mercado.',
+      emoji: '🏗️',
+      categoria: 'impresion',
+      clase: 'B',
+      precioNuevo: 58000,
+      precioRenewed: 24000,
+      tags: ['Gran formato', 'Lotes', 'Low cost'],
+      lowcost: true,
+    },
+  ];
+
+  function pctAhorro(nuevo, renewed) {
+    return Math.round((1 - renewed / nuevo) * 100);
+  }
+
+  function renderEquipos(filtro = 'todos') {
+    const grid = document.getElementById('equiposGrid');
+    grid.innerHTML = '';
+    equipos.forEach(eq => {
+      const visible = filtro === 'todos' || eq.categoria === filtro;
+      const ahorro = pctAhorro(eq.precioNuevo, eq.precioRenewed);
+      const div = document.createElement('div');
+      div.className = 'equipo-card' + (visible ? '' : ' hidden');
+      div.dataset.id = eq.id;
+      div.innerHTML = `
+        <div class="equipo-img">
+          <span style="font-size:60px;position:relative;z-index:1;">${eq.emoji}</span>
+          <span class="clase-ribbon clase-${eq.clase.toLowerCase()}">Clase ${eq.clase}</span>
+          <span class="selected-check">✓</span>
+        </div>
+        <div class="equipo-body">
+          <div class="equipo-marca">${eq.marca}</div>
+          <div class="equipo-nombre">${eq.nombre}</div>
+          <div class="equipo-desc">${eq.desc}</div>
+          <div class="equipo-precio-row">
+            <div>
+              <div class="precio-nuevo">${fmt(eq.precioNuevo)} nuevo</div>
+              <div class="precio-renewed">${fmt(eq.precioRenewed)}</div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;">
+              <span class="precio-ahorro">−${ahorro}%</span>
+              ${eq.lowcost ? `<span style="background:#fef9c3;color:#854d0e;font-size:10px;font-weight:700;padding:2px 8px;border-radius:100px;letter-spacing:.05em;">LOW COST</span>` : ''}
+            </div>
+          </div>
+          <div class="equipo-tags">${eq.tags.map(t => `<span class="equipo-tag">${t}</span>`).join('')}</div>
+        </div>`;
+      div.addEventListener('click', () => seleccionarEquipo(eq, div));
+      grid.appendChild(div);
+    });
+  }
+
+  function seleccionarEquipo(eq, card) {
+    document.querySelectorAll('.equipo-card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+    // Cargar precio en calculadora
+    document.getElementById('precioEquipo').value = eq.precioRenewed;
+    calcular();
+    // Mostrar CTA bar
+    document.getElementById('ctaEquipoNombre').textContent = `${eq.marca} ${eq.nombre}`;
+    document.getElementById('calcCtaBar').style.display = 'flex';
+  }
+
+  function filtrarCat(btn, cat) {
+    document.querySelectorAll('.cat-filter').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.equipo-card').forEach(c => {
+      const eq = equipos.find(e => e.id === c.dataset.id);
+      c.classList.toggle('hidden', cat !== 'todos' && eq.categoria !== cat);
+    });
+  }
+
+  // ─── CALCULADORA ────────────────────────────────────────────────────
+  function setSegmento(btn, tasa) {
+    document.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    tasaAnual = tasa;
+    document.getElementById('tasaDisplay').textContent = tasa + '%';
+    calcular();
+  }
+
+  function updateEnganche() {
+    const pct = document.getElementById('engancheSlider').value;
+    document.getElementById('enganchePct').textContent = pct + '%';
+    calcular();
+  }
+
+  function fmt(n) {
+    return '$' + Math.round(n).toLocaleString('es-MX');
+  }
+
+  function calcPago(monto, plazoAnios, tasaAnualPct) {
+    const n = plazoAnios * 12;
+    const r = (tasaAnualPct / 100) / 12;
+    if (r === 0) return monto / n;
+    return monto * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+  }
+
+  function calcular() {
+    const precio = parseFloat(document.getElementById('precioEquipo').value) || 0;
+    const pct = parseFloat(document.getElementById('engancheSlider').value) / 100;
+    const enganche = precio * pct;
+    const financiar = precio - enganche;
+
+    document.getElementById('s_precio').textContent = fmt(precio);
+    document.getElementById('s_enganche').textContent = fmt(enganche);
+    document.getElementById('s_financiar').textContent = fmt(financiar);
+    document.getElementById('s_tasa').textContent = tasaAnual + '%';
+
+    const esLowCost = precio < 100000;
+
+    let html = '';
+
+    if (esLowCost) {
+      // ── CONTADO ──
+      html += `
+      <div class="plazo-card featured">
+        <div class="plazo-header">
+          <div class="plazo-titulo">Contado</div>
+          <span class="plazo-tag tag-popular">Sin intereses</span>
+        </div>
+        <div class="plazo-row">
+          <div class="plazo-dato">
+            <div class="plazo-dato-label">Pago único</div>
+            <div class="plazo-dato-val">${fmt(precio)}</div>
+            <div class="plazo-dato-sub">hoy mismo</div>
+          </div>
+          <div class="plazo-dato">
+            <div class="plazo-dato-label">Intereses</div>
+            <div class="plazo-dato-val" style="color:#4ade80;font-size:20px;">$0</div>
+            <div class="plazo-dato-sub">costo financiero</div>
+          </div>
+          <div class="plazo-dato">
+            <div class="plazo-dato-label">Ahorro vs. 3 años</div>
+            <div class="plazo-dato-val" style="color:#4ade80;font-size:18px;">${fmt(calcPago(precio,3,tasaAnual)*36 - precio)}</div>
+            <div class="plazo-dato-sub">en intereses</div>
+          </div>
+        </div>
+        <hr class="plazo-divider">
+        <div class="ahorro-line">
+          <span class="ahorro-label">Opción más económica · entrega inmediata</span>
+          <span class="ahorro-val" style="color:#4ade80;">✓ Recomendado</span>
+        </div>
+      </div>`;
+
+      // ── 3 AÑOS ──
+      const mensual3 = calcPago(financiar, 3, tasaAnual);
+      const total3 = mensual3 * 36 + enganche;
+      const intereses3 = total3 - precio;
+      html += `
+      <div class="plazo-card">
+        <div class="plazo-header">
+          <div class="plazo-titulo">3 años · 36 meses</div>
+          <span class="plazo-tag tag-menor">Cuota accesible</span>
+        </div>
+        <div class="plazo-row">
+          <div class="plazo-dato">
+            <div class="plazo-dato-label">Mensualidad</div>
+            <div class="plazo-dato-val">${fmt(mensual3)}</div>
+            <div class="plazo-dato-sub">/ mes</div>
+          </div>
+          <div class="plazo-dato">
+            <div class="plazo-dato-label">Total a pagar</div>
+            <div class="plazo-dato-val">${fmt(total3)}</div>
+            <div class="plazo-dato-sub">incl. enganche</div>
+          </div>
+          <div class="plazo-dato">
+            <div class="plazo-dato-label">Intereses</div>
+            <div class="plazo-dato-val" style="color:rgba(255,255,255,.55);font-size:18px;">${fmt(intereses3)}</div>
+            <div class="plazo-dato-sub">costo financiero</div>
+          </div>
+        </div>
+        <hr class="plazo-divider">
+        <div class="ahorro-line">
+          <span class="ahorro-label">Enganche requerido hoy</span>
+          <span class="ahorro-val">${fmt(enganche)}</span>
+        </div>
+        <div class="ahorro-line" style="margin-top:6px;">
+          <span class="ahorro-label">Pago diario equivalente</span>
+          <span style="color:rgba(255,255,255,.55);font-size:12px;">${fmt(mensual3/30)} / día</span>
+        </div>
+      </div>`;
+
+    } else {
+      // ── PLAZOS LARGOS para equipos ≥ $100K ──
+      const plazos = [
+        { anios: 5,  tag: 'Menor costo total', tagClass: 'tag-menor', featured: false },
+        { anios: 8,  tag: 'Más popular',        tagClass: 'tag-popular', featured: true  },
+        { anios: 10, tag: 'Cuota más baja',      tagClass: 'tag-largo',   featured: false },
+      ];
+      const pagoPlazo5 = calcPago(financiar, 5, tasaAnual);
+      const totalPagado5 = pagoPlazo5 * 60 + enganche;
+
+      plazos.forEach(p => {
+        const mensual = calcPago(financiar, p.anios, tasaAnual);
+        const totalPagado = mensual * p.anios * 12 + enganche;
+        const interesesTotal = totalPagado - precio;
+        const ahorro = totalPagado5 - totalPagado;
+
+        html += `
+        <div class="plazo-card ${p.featured ? 'featured' : ''}">
+          <div class="plazo-header">
+            <div class="plazo-titulo">${p.anios} años · ${p.anios * 12} meses</div>
+            <span class="plazo-tag ${p.tagClass}">${p.tag}</span>
+          </div>
+          <div class="plazo-row">
+            <div class="plazo-dato">
+              <div class="plazo-dato-label">Mensualidad</div>
+              <div class="plazo-dato-val">${fmt(mensual)}</div>
+              <div class="plazo-dato-sub">/ mes</div>
+            </div>
+            <div class="plazo-dato">
+              <div class="plazo-dato-label">Total a pagar</div>
+              <div class="plazo-dato-val">${fmt(totalPagado)}</div>
+              <div class="plazo-dato-sub">incl. enganche</div>
+            </div>
+            <div class="plazo-dato">
+              <div class="plazo-dato-label">Intereses</div>
+              <div class="plazo-dato-val" style="color:rgba(255,255,255,.55);font-size:18px;">${fmt(interesesTotal)}</div>
+              <div class="plazo-dato-sub">costo financiero</div>
+            </div>
+          </div>
+          <hr class="plazo-divider">
+          <div class="ahorro-line">
+            <span class="ahorro-label">Enganche requerido hoy</span>
+            <span class="ahorro-val">${fmt(enganche)}</span>
+          </div>
+          ${p.anios === 5 ? `<div class="ahorro-line" style="margin-top:6px;"><span class="ahorro-label">Pago diario equivalente</span><span style="color:rgba(255,255,255,.55);font-size:12px;">${fmt(mensual/30)} / día</span></div>` : ''}
+          ${p.anios > 5 ? `<div class="ahorro-line" style="margin-top:6px;"><span class="ahorro-label">Costo adicional vs. 5 años</span><span style="color:#f87171;font-size:12px;">+${fmt(-ahorro)}</span></div>` : ''}
+        </div>`;
+      });
+    }
+
+    document.getElementById('calcResults').innerHTML = html;
+  }
+
+  // Init
+  renderEquipos();
+  calcular();
+</script>
+</body>
+</html>
